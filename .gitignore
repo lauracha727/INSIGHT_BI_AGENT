@@ -1,8 +1,25 @@
+# Variables de entorno
 .env
 
+# Caché de Python
 __pycache__/
+*.py[cod]
 
-*.pyc
+# Entornos virtuales
+.venv/
+venv/
+env/
 
+# Base de datos local (SQLite)
 database/*.sqlite
 database/*.sqlite-journal
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Configuración de VS Code (opcional)
+.vscode/
+
+# Credenciales de Streamlit
+.streamlit/secrets.toml
