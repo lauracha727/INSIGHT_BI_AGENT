@@ -1,7 +1,20 @@
+
 import psycopg
 import streamlit as st
 
 DATABASE_URL = st.secrets["DATABASE_URL"]
+
+ALLOWED_TABLES = [
+    "customers",
+    "geolocation",
+    "order_items",
+    "order_payments",
+    "order_reviews",
+    "orders",
+    "product_category_name_translation",
+    "products",
+    "sellers"
+]
 
 
 def get_schema():
@@ -17,13 +30,13 @@ def get_schema():
                 data_type
             FROM information_schema.columns
             WHERE table_schema = 'public'
+              AND table_name = ANY(%s)
             ORDER BY table_name, ordinal_position;
-        """)
+        """, (ALLOWED_TABLES,))
 
         rows = cursor.fetchall()
 
     schema = ""
-
     current_table = None
 
     for table, column, data_type in rows:
