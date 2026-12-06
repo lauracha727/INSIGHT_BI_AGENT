@@ -5,10 +5,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
+api_key = st.secrets.get("GROQ_API_KEY")
 
-if api_key is None:
-    api_key = st.secrets["GROQ_API_KEY"]
+if not api_key:
+    api_key = os.getenv("GROQ_API_KEY")
 
 MODEL = os.getenv("MODEL")
 
